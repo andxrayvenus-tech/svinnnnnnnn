@@ -13,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class EntityMixin {
 
     @Inject(
-            method = "changeDimension(Lnet/minecraft/server/world/ServerWorld;)Lnet/minecraft/entity/Entity;",
+            method = "moveToWorld(Lnet/minecraft/server/world/ServerWorld;)Lnet/minecraft/entity/Entity;",
             at = @At("HEAD"),
             cancellable = true
     )
@@ -22,7 +22,7 @@ public abstract class EntityMixin {
 
         if (self instanceof ZombifiedPiglinEntity
                 && destination.getRegistryKey() == World.OVERWORLD) {
-            self.setPortalCooldown();
+            self.setPortalCooldown(300);
             cir.setReturnValue(self);
         }
     }
