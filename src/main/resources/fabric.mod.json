@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "nopiglinportals",
+  "version": "1.0.0",
+  "name": "No Piglin Portals",
+  "description": "Zombified piglins can no longer enter the Overworld through nether portals.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["com.example.nopiglinportals.NoPiglinPortals"]
+  },
+  "mixins": ["nopiglinportals.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17"
+  }
+}
