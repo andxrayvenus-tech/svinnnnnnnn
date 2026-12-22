@@ -1,6 +1,8 @@
 package com.example.nopiglinportals.mixin;
 
 import net.minecraft.entity.Entity;
+import net.minecraft.entity.mob.HoglinEntity;
+import net.minecraft.entity.mob.PiglinEntity;
 import net.minecraft.entity.mob.ZombifiedPiglinEntity;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.world.World;
@@ -20,8 +22,11 @@ public abstract class EntityMixin {
     private void nopiglinportals$blockOverworldEntry(ServerWorld destination, CallbackInfoReturnable<Entity> cir) {
         Entity self = (Entity) (Object) this;
 
-        if (self instanceof ZombifiedPiglinEntity
-                && destination.getRegistryKey() == World.OVERWORLD) {
+        boolean isNetherMob = self instanceof PiglinEntity          // пиглины + пиглин-бруты
+                || self instanceof ZombifiedPiglinEntity             // свинозомби
+                || self instanceof HoglinEntity;                     // хоглины
+
+        if (isNetherMob && destination.getRegistryKey() == World.OVERWORLD) {
             self.setPortalCooldown(300);
             cir.setReturnValue(self);
         }
